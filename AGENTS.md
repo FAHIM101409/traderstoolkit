@@ -1,3 +1,3 @@
 # Architecture rules
 
-- Social discovery uses authenticated, field-limited database search functions and dedicated profile/post detail routes so emails and unrelated account data never enter search results.
+- Social discovery uses authenticated, field-limited queries and dedicated detail routes; private profile settings stay owner-only, and media reads require ownership or a public content reference.

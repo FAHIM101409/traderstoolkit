@@ -26,6 +26,7 @@ export type Database = {
           revoked: boolean
           uses_count: number
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -53,7 +54,7 @@ export type Database = {
       backtest_sessions: {
         Row: {
           account_currency: string
-          chart_state: Json
+          chart_state: NonNullable<Json>
           commission_per_lot: number
           created_at: string
           description: string | null
@@ -62,22 +63,23 @@ export type Database = {
           last_opened_at: string
           name: string
           notes: string | null
-          replay_state: Json
+          replay_state: NonNullable<Json>
           risk_pct: number
           spread_points: number
           starting_balance: number
-          stats: Json
+          stats: NonNullable<Json>
           status: string
           strategy: string | null
           symbol: string
           timeframe: string
-          trades: Json
+          trades: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_currency?: string
-          chart_state?: Json
+          chart_state?: NonNullable<Json>
           commission_per_lot?: number
           created_at?: string
           description?: string | null
@@ -86,22 +88,22 @@ export type Database = {
           last_opened_at?: string
           name?: string
           notes?: string | null
-          replay_state?: Json
+          replay_state?: NonNullable<Json>
           risk_pct?: number
           spread_points?: number
           starting_balance?: number
-          stats?: Json
+          stats?: NonNullable<Json>
           status?: string
           strategy?: string | null
           symbol?: string
           timeframe?: string
-          trades?: Json
+          trades?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
         Update: {
           account_currency?: string
-          chart_state?: Json
+          chart_state?: NonNullable<Json>
           commission_per_lot?: number
           created_at?: string
           description?: string | null
@@ -110,16 +112,16 @@ export type Database = {
           last_opened_at?: string
           name?: string
           notes?: string | null
-          replay_state?: Json
+          replay_state?: NonNullable<Json>
           risk_pct?: number
           spread_points?: number
           starting_balance?: number
-          stats?: Json
+          stats?: NonNullable<Json>
           status?: string
           strategy?: string | null
           symbol?: string
           timeframe?: string
-          trades?: Json
+          trades?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -155,6 +157,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           closed_at?: string | null
           commission?: number
@@ -231,6 +234,7 @@ export type Database = {
           redeemed_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code_id: string
           expires_at: string
@@ -279,6 +283,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number | null
           broker: string
@@ -338,6 +343,7 @@ export type Database = {
           token: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_number?: string | null
           broker?: string | null
@@ -365,16 +371,17 @@ export type Database = {
           body: string
           created_at: string
           id: string
-          images: Json
+          images: NonNullable<Json>
           pair: string | null
           topic: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
           id?: string
-          images?: Json
+          images?: NonNullable<Json>
           pair?: string | null
           topic?: string | null
           user_id: string
@@ -383,7 +390,7 @@ export type Database = {
           body?: string
           created_at?: string
           id?: string
-          images?: Json
+          images?: NonNullable<Json>
           pair?: string | null
           topic?: string | null
           user_id?: string
@@ -420,6 +427,7 @@ export type Database = {
           updated_at: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           account_currency?: string
           avatar_url?: string | null
@@ -496,6 +504,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           asset_class?: string
           closed_at?: string | null
@@ -567,6 +576,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -587,7 +597,7 @@ export type Database = {
     }
     Functions: {
       admin_list_codes: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           code: string
           created_at: string
@@ -600,8 +610,41 @@ export type Database = {
           uses_count: number
         }[]
       }
-      claim_first_admin: { Args: never; Returns: Json }
-      expire_my_plan_if_due: { Args: never; Returns: undefined }
+      claim_first_admin: { Args: Record<PropertyKey, never>; Returns: Json }
+      expire_my_plan_if_due: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      get_my_profile: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          account_currency: string
+          avatar_url: string | null
+          bio: string | null
+          country: string | null
+          created_at: string
+          default_risk_pct: number
+          display_name: string | null
+          experience_level: string | null
+          favorite_pairs: string[]
+          id: string
+          plan: string
+          plan_renewal_at: string | null
+          plan_status: string
+          show_stats_on_profile: boolean
+          starting_balance: number
+          timezone: string
+          trading_style: string[]
+          updated_at: string
+          username: string | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "profiles"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

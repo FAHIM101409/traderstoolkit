@@ -35,8 +35,8 @@ export function useProfile() {
     }
     // Auto-downgrade if Pro access expired
     await supabase.rpc("expire_my_plan_if_due");
-    const { data } = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
-    setProfile((data as Profile) ?? null);
+    const { data } = await supabase.rpc("get_my_profile");
+    setProfile((data?.[0] as Profile | undefined) ?? null);
     setLoading(false);
   }, [user]);
 

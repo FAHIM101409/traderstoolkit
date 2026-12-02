@@ -36,6 +36,13 @@
       "when": 1793867062414,
       "tag": "0004_social_feed_search",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796250692619,
+      "tag": "0005_secure_public_social_profile_reads",
+      "breakpoints": true
     }
   ]
 }
