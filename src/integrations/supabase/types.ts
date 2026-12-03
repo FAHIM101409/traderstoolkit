@@ -472,6 +472,199 @@ export type Database = {
         }
         Relationships: []
       }
+      social_chat_messages: {
+        Row: {
+          body: string
+          conversation_id: string
+          created_at: string
+          id: string
+          sender_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          conversation_id: string
+          created_at?: string
+          id?: string
+          sender_id: string
+        }
+        Update: {
+          body?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "social_chat_messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "social_conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "social_chat_messages_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      social_communities: {
+        Row: {
+          created_at: string
+          created_by: string
+          description: string
+          id: string
+          member_count: number
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          description?: string
+          id?: string
+          member_count?: number
+          name: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          description?: string
+          id?: string
+          member_count?: number
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "social_communities_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      social_community_members: {
+        Row: {
+          community_id: string
+          joined_at: string
+          role: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          community_id: string
+          joined_at?: string
+          role?: string
+          user_id: string
+        }
+        Update: {
+          community_id?: string
+          joined_at?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "social_community_members_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "social_communities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "social_community_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      social_conversation_members: {
+        Row: {
+          conversation_id: string
+          joined_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          conversation_id: string
+          joined_at?: string
+          user_id: string
+        }
+        Update: {
+          conversation_id?: string
+          joined_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "social_conversation_members_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "social_conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "social_conversation_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      social_conversations: {
+        Row: {
+          community_id: string | null
+          created_at: string
+          created_by: string
+          id: string
+          is_group: boolean
+          participant_key: string | null
+          title: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          community_id?: string | null
+          created_at?: string
+          created_by: string
+          id?: string
+          is_group?: boolean
+          participant_key?: string | null
+          title?: string | null
+        }
+        Update: {
+          community_id?: string | null
+          created_at?: string
+          created_by?: string
+          id?: string
+          is_group?: boolean
+          participant_key?: string | null
+          title?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "social_conversations_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: true
+            referencedRelation: "social_communities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "social_conversations_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       trades: {
         Row: {
           asset_class: string
@@ -611,6 +804,18 @@ export type Database = {
         }[]
       }
       claim_first_admin: { Args: Record<PropertyKey, never>; Returns: Json }
+      create_social_community: {
+        Args: { p_description?: string; p_name: string }
+        Returns: string
+      }
+      create_social_direct_conversation: {
+        Args: { p_user_id: string }
+        Returns: string
+      }
+      create_social_group_chat: {
+        Args: { p_title?: string; p_user_ids?: string[] }
+        Returns: string
+      }
       expire_my_plan_if_due: {
         Args: Record<PropertyKey, never>
         Returns: undefined
@@ -651,6 +856,22 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      is_social_community_member: {
+        Args: { p_community_id: string }
+        Returns: boolean
+      }
+      is_social_conversation_member: {
+        Args: { p_conversation_id: string }
+        Returns: boolean
+      }
+      join_social_community: {
+        Args: { p_community_id: string }
+        Returns: undefined
+      }
+      leave_social_community: {
+        Args: { p_community_id: string }
+        Returns: undefined
       }
       redeem_access_code: { Args: { p_code: string }; Returns: Json }
       search_social_people: {
