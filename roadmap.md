@@ -10,3 +10,4 @@
 - [x] Profile social fields (username, bio, trading style, experience, pairs, country, stats-visibility) with RLS and avatars storage
 - [x] Social Feed search: remove topic chips and inline composer; add debounced People/Posts search with profile/post detail views and indexed public-field queries
 - [x] Security findings: restrict private profile settings and limit avatar/post-image reads to owned files or public references
+- [ ] Build working Communities, private direct messages, and group chats inside the Social hub
