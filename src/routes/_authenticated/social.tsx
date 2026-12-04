@@ -5,6 +5,8 @@ import { Sparkles, Users, MessageCircle, UserCircle, Hourglass, Newspaper } from
 import { cn } from "@/lib/utils";
 import { useProfile } from "@/hooks/use-profile";
 import { Feed } from "@/components/social/feed";
+import { CommunitiesPanel } from "@/components/social/communities-panel";
+import { ChatPanel } from "@/components/social/chat-panel";
 
 export const Route = createFileRoute("/_authenticated/social")({
   head: () => ({
@@ -91,8 +93,12 @@ function SocialPage() {
 
         {tab === "feed" ? (
           <Feed profile={profile} />
+        ) : tab === "communities" ? (
+          <CommunitiesPanel />
+        ) : tab === "chat" ? (
+          <ChatPanel />
         ) : (
-          /* Coming-soon placeholder for the remaining tabs */
+          /* Profile remains unchanged. */
           <div className="flex min-h-[380px] items-center justify-center">
             <div className="flex w-full max-w-md flex-col items-center gap-4 rounded-2xl border border-border bg-card p-10 text-center shadow-sm">
               <div className="grid h-14 w-14 place-items-center rounded-2xl bg-primary/15 shadow-glow">

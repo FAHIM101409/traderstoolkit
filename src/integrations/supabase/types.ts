@@ -628,6 +628,7 @@ export type Database = {
           is_group: boolean
           participant_key: string | null
           title: string | null
+          updated_at: string
         }
         ComputedFields: never
         Insert: {
@@ -638,6 +639,7 @@ export type Database = {
           is_group?: boolean
           participant_key?: string | null
           title?: string | null
+          updated_at?: string
         }
         Update: {
           community_id?: string | null
@@ -647,6 +649,7 @@ export type Database = {
           is_group?: boolean
           participant_key?: string | null
           title?: string | null
+          updated_at?: string
         }
         Relationships: [
           {
@@ -872,6 +875,16 @@ export type Database = {
       leave_social_community: {
         Args: { p_community_id: string }
         Returns: undefined
+      }
+      list_social_communities: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          description: string
+          id: string
+          member_count: number
+          name: string
+        }[]
       }
       redeem_access_code: { Args: { p_code: string }; Returns: Json }
       search_social_people: {
